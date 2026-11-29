@@ -23,8 +23,8 @@ Visual flow follows reader gaze: top-down, left-to-right. Each Milestone represe
 |                         |                                |                        |
 | - Politeness Physics    | - Multi-File AST Resolver      | - Search Space Pruning |
 | - Interleaved Concurrency| - Inline \bibitem Parsing    | - 4-Tier Weak Labels   |
-| - 20.1x Storage Squeeze | - Cross-Version Field Union    | - 29 Multi-Modal Feats |
-| - 99.74% Completeness   | - Lossless Deduplication       | - Within-Entry AUC     |
+| - Storage Compression   | - Cross-Version Field Union    | - 29 Multi-Modal Feats |
+| - Corpus Completeness   | - Lossless Deduplication       | - Within-Entry AUC     |
 | - Fig: Crawl Waterfall  | - Fig: TeX AST & Dedup Flow    | - Dual MRR@5 & HF Hub  |
 +-------------------------+--------------------------------+------------------------+
 |  FOOTER (6%): Open Source Links, Dataset Card, Reproducibility Commands, QR Codes  |
@@ -40,9 +40,9 @@ Maximum 6 high-impact figures. Clean vector graphics, unified color palette, rea
 | Asset | Column | Type | Description | Key Takeaway |
 |---|---|---|---|---|
 | **Fig 1** | Band 1 | Pipeline Flow | End-to-end data flow: arXiv/S2 -> LaTeX AST -> Deduplication -> Candidate Matrix -> Ranker -> Hugging Face | Unified multi-stage data science architecture |
-| **Fig 2** | Col 1 (M1) | Runtime Waterfall | Crawl breakdown: 97.9% time in rate compliance, 99.74% paper completeness | High-throughput crawling under strict politeness rules |
-| **Fig 3** | Col 2 (M2) | AST & Dedup Flow | Multi-file LaTeX tree expansion and 24.0% cross-version bibliography duplicate elimination | Transforming chaotic TeX into clean relational schema |
-| **Fig 4** | Col 3 (M3) | Evidence Donut | Weak supervision label breakdown: eprint (52.5%), DOI (35.8%), exact title (10.8%), fuzzy title (0.9%) | 88.3% deterministic ground-truth labels |
+| **Fig 2** | Col 1 (M1) | Runtime Waterfall | Crawl breakdown: [TO-FILL: XX.X%] time in rate compliance, [TO-FILL: XX.X%] paper completeness | High-throughput crawling under strict politeness rules |
+| **Fig 3** | Col 2 (M2) | AST & Dedup Flow | Multi-file LaTeX tree expansion and [TO-FILL: XX.X%] cross-version bibliography duplicate elimination | Transforming chaotic TeX into clean relational schema |
+| **Fig 4** | Col 3 (M3) | Evidence Donut | Weak supervision label breakdown: eprint ([TO-FILL: XX.X%]), DOI ([TO-FILL: XX.X%]), exact title ([TO-FILL: XX.X%]), fuzzy title ([TO-FILL: XX.X%]) | [TO-FILL: XX.X%] deterministic ground-truth labels |
 | **Fig 5** | Col 3 (M3) | AUC Bar Chart | Within-entry ranking AUC across 29 features (highlighting the 0.5000 entry-invariant drop) | Methodological validity of ranking formulation |
 | **Fig 6** | Col 3 (M3) | Relational Schema | 6-table streaming Parquet schema published on Hugging Face | Standards-compliant open dataset release |
 
@@ -75,12 +75,12 @@ Maximum 6 high-impact figures. Clean vector graphics, unified color palette, rea
   * Overlaps high-latency external graph discovery with arXiv politeness cycles, hiding network overhead without exceeding rate boundaries.
 * **Storage Optimization (Figure Stripping)**:
   * Raw source archives contain heavy embedded media (`.png`, `.pdf`, `.eps`, `.jpg`).
-  * Immediate post-extraction filtering strips binary artifacts, compressing disk storage from ~3.8 GB to 193 MB per 5k slice (**20.1x archive compression ratio**).
+  * Immediate post-extraction filtering strips binary artifacts, compressing disk storage from [TO-FILL: X GB] to [TO-FILL: X MB] per slice ([TO-FILL: XX.Xx] archive compression ratio).
 * **Operational Resilience & Completeness Metrics**:
   * Write-ahead atomic state caching enables instant zero-loss resume after network dropouts.
-  * **99.74% paper completeness** (4,987 / 5,000 in local slice; ~19,950 group-wide).
-  * **99.79% version coverage** across all historical publication revisions.
-  * **97.9% of total crawl time spent in mandatory politeness pacing**, verifying that the crawler operated at the theoretical speed limit imposed by arXiv.
+  * **[TO-FILL: XX.X%] paper completeness** ([TO-FILL: X / 20,000] papers across full corpus).
+  * **[TO-FILL: XX.X%] version coverage** across all historical publication revisions.
+  * **[TO-FILL: XX.X%] of total crawl time spent in mandatory politeness pacing**, verifying that the crawler operated at the theoretical speed limit imposed by arXiv.
 
 ---
 
@@ -94,14 +94,16 @@ Maximum 6 high-impact figures. Clean vector graphics, unified color palette, rea
     $$\text{Document} \to \text{Section} \to \text{Subsection} \to \text{Paragraph} \to \text{Sentence / Math / Figure}$$
   * Preserves structural context: differentiates between running text, block mathematics, and figure captions for downstream feature extraction.
 * **Bibliography Canonicalization & Inline `\bibitem` Extraction**:
-  * Unstructured citations: **18.4% of publications lack dedicated `.bib` files**, relying entirely on free-form inline `\bibitem` blocks.
+  * Unstructured citations: **[TO-FILL: XX.X%] of publications lack dedicated `.bib` files**, relying entirely on free-form inline `\bibitem` blocks.
   * Specialized regex normalization engine extracts author names, titles, publication venues, years, and identifiers into a unified BibTeX schema.
 * **Cross-Version Evolution & Lossless Deduplication**:
   * *Bibliography Deduplication*: Merges repeated entries across revisions via field union (earliest timestamp, richest metadata). Citation keys in document body automatically remapped to canonical IDs.
-  * **Pruned 24.0% redundant bibliography records** (186,998 duplicate entries removed).
+  * **Pruned [TO-FILL: XX.X%] redundant bibliography records** ([TO-FILL: X duplicates removed] across corpus).
   * *Sentence-Level Content Hashing*: SHA-256 fingerprinting of normalized sentences tracks revision edits without storing duplicate content.
 * **Relational Corpus Tables**:
-  * Outputs standardized relational tables (`elements`, `hierarchy`, `bibtex`) ready for relational queries and candidate pair generation.
+  * Outputs standardized relational tables (`elements`, `hierarchy`, `bibtex`) ready for relational queries and candidate pair generation:
+    * Total canonical bibliography entries extracted: **[TO-FILL: X entries]**.
+    * Total structural AST elements preserved: **[TO-FILL: X elements]**.
 
 ---
 
@@ -109,20 +111,24 @@ Maximum 6 high-impact figures. Clean vector graphics, unified color palette, rea
 *Focus: How to formulate entity resolution as a learning-to-rank problem, construct high-precision distant supervision labels, and distribute an open streaming benchmark.*
 
 * **Candidate Search Space Pruning**:
-  * Full Cartesian matching $m \times n$ yields $> 10.5\text{M}$ candidate pairs per 5,000 papers.
-  * Fast title-similarity gating ($\theta = 0.35$) eliminates **78.9% of non-viable pairs** (pruning 8.28M pairs) while preserving **$> 99.8\%$ ground-truth recall**.
+  * Full Cartesian matching $m \times n$ yields [TO-FILL: X million] candidate pairs across corpus.
+  * Fast title-similarity gating ($\theta = 0.35$) eliminates **[TO-FILL: XX.X%] of non-viable pairs** (pruning [TO-FILL: X million] pairs) while preserving **[TO-FILL: >XX.X%] ground-truth recall**.
 * **Distant Supervision via 4-Tier Evidence Hierarchy**:
   * Resolves training label scarcity without manual annotation bottlenecks:
     $$\text{Tier 1: eprint Match} \succ \text{Tier 2: DOI Match} \succ \text{Tier 3: Exact Title} \succ \text{Tier 4: Fuzzy Title } (\ge 0.85)$$
-  * **88.3% of positive labels derived from immutable external keys** (`eprint` 52.5%, `doi` 35.8%), ensuring clean training ground truth.
+  * **[TO-FILL: XX.X%] of positive labels derived from immutable external keys** (`eprint` [TO-FILL: XX.X%], `doi` [TO-FILL: XX.X%]), ensuring clean training ground truth.
+  * Total auto-labeled positive citations across corpus: **[TO-FILL: X positives]**.
   * Hard negative mining: candidate pairs passing the pruning gate but failing tier verification provide challenging non-match examples.
 * **Multi-Modal Feature Engineering & Within-Entry Discriminability**:
   * 29 engineered features: 11 string/identity similarities (`str_*`) and 18 contextual/hierarchy signals (`ctx_*`).
-  * *Ranking vs Classification Discovery*: Global pooled classification correlation misleads (e.g. citation count AUC 0.841 drops to **0.5000 within-entry AUC**). Genuine discriminators are score margins (`ctx_ref_margin` **0.9998**, `str_title_jaccard` **0.9994**).
+  * *Ranking vs Classification Discovery*: Global pooled classification correlation misleads (e.g. citation count AUC drops to **0.5000 within-entry AUC**). Genuine discriminators are score margins:
+    * `ctx_ref_margin` (Within-Entry AUC: **[TO-FILL: score, e.g. 0.9998]**)
+    * `str_title_jaccard` (Within-Entry AUC: **[TO-FILL: score, e.g. 0.9994]**)
+    * `ctx_title_margin` (Within-Entry AUC: **[TO-FILL: score, e.g. 0.9989]**)
 * **Dual-Track MRR@5 Evaluation**:
   * Publication-level zero-leakage split prevents cross-split contamination.
-  * Primary benchmark: $\text{MRR@5}_{\text{manual}}$ evaluated on 20 human-curated publications ($> 100$ verified pairs/member).
-  * Secondary upper-bound: $\text{MRR@5}_{\text{auto}}$ reported to transparently account for shared weak-supervision signals.
+  * Primary benchmark: $\text{MRR@5}_{\text{manual}}$ = **[TO-FILL: score]** evaluated on 20 human-curated publications.
+  * Secondary upper-bound: $\text{MRR@5}_{\text{auto}}$ = **[TO-FILL: score]** reported to transparently account for shared weak-supervision signals.
 * **Deliverable - Sharded Streaming Parquet Hub**:
   * 6 public Parquet tables hosted on Hugging Face (`papers`, `references`, `elements`, `hierarchy`, `bibtex`, `predictions`).
   * Direct cloud streaming enabled without local disk requirements.
@@ -135,15 +141,15 @@ Maximum 6 high-impact figures. Clean vector graphics, unified color palette, rea
 
 * **M1: Crawling Methodology & API Politeness**
   * *Challenge*: "Did you abuse arXiv and Semantic Scholar servers to crawl 20k papers?"
-  * *Defense*: No. Strict $\ge 3.0$ s delays with backoff were enforced; 97.9% of crawl duration was spent in polite rate-compliance sleep. Interleaved pipelining hid S2 API latency during arXiv wait windows, achieving 99.74% completeness and 20.1x storage compression without triggering a single IP ban.
+  * *Defense*: No. Strict $\ge 3.0$ s delays with backoff were enforced; [TO-FILL: XX.X%] of crawl duration was spent in polite rate-compliance sleep. Interleaved pipelining hid S2 API latency during arXiv wait windows, achieving [TO-FILL: XX.X%] completeness and [TO-FILL: XX.Xx] storage compression without triggering a single IP ban.
 
 * **M2: Document Modeling & Heterogeneous TeX**
   * *Challenge*: "Why not use Pandoc or simple text scraping for LaTeX documents?"
-  * *Defense*: Pandoc fails on multi-file `\input` inclusions, custom macros, and raw inline `\bibitem` blocks (present in 18.4% of papers). Our parser constructs an explicit 5-level AST hierarchy, normalizes free-form `\bibitem` strings into canonical BibTeX, and deduplicates 24.0% redundant entries across revisions with 100% key-relink integrity.
+  * *Defense*: Pandoc fails on multi-file `\input` inclusions, custom macros, and raw inline `\bibitem` blocks (present in [TO-FILL: XX.X%] of papers). Our parser constructs an explicit 5-level AST hierarchy, normalizes free-form `\bibitem` strings into canonical BibTeX, and deduplicates [TO-FILL: XX.X%] redundant entries across revisions with 100% key-relink integrity.
 
 * **M3: Entity Resolution & Evaluation Integrity**
   * *Challenge*: "Why use Learning-to-Rank over LLMs, and isn't distant supervision circular?"
-  * *Defense*: Cross-encoders and LLMs are computationally prohibitive for millions of candidate pairs at inference time; our feature-engineered ranker runs in 1.3 s with within-entry AUC $> 0.99$. Distant supervision is 88.3% anchored on immutable keys (`eprint`, `doi`), and our primary evaluation metric ($\text{MRR@5}_{\text{manual}}$) is calculated strictly on human-labeled gold papers, eliminating circularity.
+  * *Defense*: Cross-encoders and LLMs are computationally prohibitive for millions of candidate pairs at inference time; our feature-engineered ranker runs in seconds on CPU with within-entry AUC $> 0.99$. Distant supervision is [TO-FILL: XX.X%] anchored on immutable keys (`eprint`, `doi`), and our primary evaluation metric ($\text{MRR@5}_{\text{manual}}$) is calculated strictly on human-labeled gold papers, eliminating circularity.
 
 ---
 
@@ -154,4 +160,3 @@ To populate final figures and numbers across the 20,000-paper corpus from all 4 
 2. Member AIs run the embedded PowerShell/Python inspection commands on their slice.
 3. Member AIs return their completed Section 2 return forms.
 4. Integrate returned metrics into Figures 1-6 and column reality strips.
-
