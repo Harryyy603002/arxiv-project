@@ -2,7 +2,7 @@
 
 Đồ án môn học: Xây dựng pipeline dữ liệu và ghép nối trích dẫn bài báo khoa học arXiv (**Milestone 1: Crawling → Milestone 2: Parsing → Milestone 3: Matching**).
 
-- **Báo cáo (Jupyter Book):** `<link GitHub Pages>`
+- **Báo cáo (Jupyter Book):** https://24127407.github.io/nhom14-arxiv-report
 - **Dataset (Hugging Face):** `<link dataset>`
 - **Tài liệu kỹ thuật chi tiết:** [docs/README.md](docs/README.md)
 - **Nhật ký thay đổi M1/M2:** [docs/CHANGELOG_M1_M2.md](docs/CHANGELOG_M1_M2.md)
