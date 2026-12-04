@@ -728,22 +728,29 @@ loop: read the top entries, add them to a table in `m2_cleanup.py`, re-run.
 
 ## 4. M3 — the prediction contract
 
-`run_m3.py` is still a `NotImplementedError` stub, so this is the **intended**
-contract, taken from `PREDICTIONS_SCHEMA`.
+M3 labels are stored per paper as JSON. `predictions` uses the nine-column
+`PREDICTIONS_SCHEMA` defined in `src/utils/schemas.py`.
 
-### 4.1 Labels CSV (input to M3)
+### 4.1 Labels JSON
 
-Agreed shape, from the work-allocation document: three columns.
-
-```csv
-arxiv_id,citation_key,groundtruth_arxiv_id
-2310.12345,vaswani2017attention,1706.03762
-2310.12345,smith2020graph,
+```json
+{
+  "arxiv_id": "2310.12345",
+  "source": "manual",
+  "labeler": "Khai",
+  "labels": {
+    "vaswani2017attention": "1706.03762",
+    "smith2020graph": null
+  },
+  "evidence": {
+    "vaswani2017attention": "eprint"
+  }
+}
 ```
 
-An empty `groundtruth_arxiv_id` means "this citation genuinely has no arXiv
-counterpart" — it is a label, not missing data. M3 must not drop those rows;
-they are the negative class.
+Labels are stored at `m3/labels/<paper_key>.json`. A string value identifies
+the matched arXiv reference; `null` records a reviewed entry with no matching
+arXiv reference. The `source` is `manual` or `auto`.
 
 ### 4.2 `predictions`
 
@@ -975,8 +982,8 @@ check exists in code.
 | 22 | `m2_benchmark.json` | `PerfRecorder.save` | report | no |
 | 23 | `unknown_commands.json` | `m2_cleanup.save_unknown_commands_stats` | developers | no |
 | 24 | `elements/hierarchy/bibtex.parquet` | `export_m2_parquet` | final dataset | `validate_m2_integrity` (warn) |
-| 25 | labels CSV | M3 team | M3 | not implemented |
-| 26 | `predictions` | M3 | final dataset | not implemented |
+| 25 | `m3/labels/<paper_key>.json` | M3 labelers | features, train, evaluate | implemented |
+| 26 | `m3/predictions.parquet` | M3 | final dataset | implemented |
 
 **Cross-milestone handoffs that actually exist:**
 

@@ -1,12 +1,16 @@
 # Testing and Performance
 
+> Historical test inventory: the test counts and gaps below reflect an earlier
+> snapshot and are not a current pass/fail report. See the repository README
+> for the test command.
+
 > **Audience.** A student who has to run the test suite, understand what is broken and what is protected after the collaborator's refactoring, and produce the benchmark numbers the M1/M2 reports are graded on.
 >
 > **Sources.** `src/tests/`, `pytest.ini`, `src/utils/benchmark.py`, `src/run_m1.py`, `src/run_m2.py`, `src/crawler/m1_aggregate.py`, `src/crawler/m1_tables.py`, and the official statement (`hcmus-cs-ta.github.io/lab-book/intro-ds/statement/`).
 
 ---
 
-## 1. The Test Suite Status (Empirical Reality)
+## 1. Historical Test Snapshot
 
 ### 1.1 Running the suite
 
@@ -14,14 +18,13 @@
 python -m pytest src/tests -q --no-header
 ```
 
-**Verified result:**
+**Result recorded in the earlier snapshot:**
 
 ```text
 164 passed in ~2.9s
 ```
 
 - **164 test items** collect and pass across **all 10 test files** in `src/tests/`.
-- M3 modules beyond `m3_candidates` remain skeletons (`NotImplementedError`).
 
 ### 1.2 Configuration
 
@@ -241,14 +244,3 @@ python src/utils/benchmark.py --milestone m2 --watch data/corpus -- python src/r
 - **To understand RAM and Disk measurement:** Read §4.3.
 - **To explain Colab multi-session numbers in your report:** Read §5.1 and §5.2.
 - **To understand before/after paper size definitions:** See [04_m2_parsing.md](./04_m2_parsing.md) and `inspect_archive_bytes()` in `benchmark.py`.
-
----
-
-## 8. Team Review & Sign-Off
-
-- **Authors:** P4 (benchmark and schemas lead) & P1 (crawler and test lead)
-- **Review Status:** Verified (`164 passed` across all 10 test files).
-- **Remaining Action Items for Team:**
-  1. Add unit tests for `src/utils/benchmark.py`, `src/crawler/m1_tables.py`, and `src/crawler/m1_aggregate.py`.
-  2. Add tests for M3 modules as they move from skeleton to implementation (`m3_auto_labeler.py`, `m3_model.py`, `m3_evaluate.py`).
-

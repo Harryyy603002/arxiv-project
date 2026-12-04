@@ -7,7 +7,7 @@ arxiv-project/
 ├── src/
 │   ├── run_m1.py               # M1 integrated entry point
 │   ├── run_m2.py               # M2 pipeline: bib → tree → content (+ --export)
-│   ├── run_m3.py               # M3 skeleton (not yet implemented)
+│   ├── run_m3.py               # M3 stage runner
 │   ├── crawler/
 │   │   ├── m1_download.py      # source archive download + extraction (library only)
 │   │   ├── m1_references.py    # Semantic Scholar reference crawl
@@ -26,19 +26,21 @@ arxiv-project/
 │   ├── matching/
 │   │   ├── m3_candidates.py    # generate BibTeX↔reference candidate pairs
 │   │   ├── m3_pick_papers.py   # same selection logic as m2_pick_papers
-│   │   ├── m3_auto_labeler.py  # skeleton
-│   │   ├── m3_string_features.py # skeleton
-│   │   ├── m3_context_features.py # skeleton
-│   │   ├── m3_model.py         # skeleton
-│   │   ├── m3_evaluate.py      # skeleton
-│   │   ├── m3_predictions.py   # skeleton
-│   │   └── m3_publish_hf.py    # skeleton
+│   │   ├── m3_manual_labeler.py # manual labels
+│   │   ├── m3_auto_labeler.py  # automatic labels
+│   │   ├── m3_string_features.py # string-match features
+│   │   ├── m3_context_features.py # citation-context features
+│   │   ├── m3_model.py         # ranking model
+│   │   ├── m3_evaluate.py      # MRR@5 evaluation
+│   │   ├── m3_predictions.py  # top-five predictions
+│   │   ├── m3_publish_hf.py   # Hugging Face export
+│   │   └── m3_bundle.py       # bundle validation, export, and merge
 │   ├── utils/
 │   │   ├── config.py           # shared paths, ID helpers, API config
 │   │   ├── logger.py           # shared pipeline formatter and logger setup
 │   │   ├── benchmark.py        # PerfRecorder + ResourceMonitor
 │   │   └── schemas.py          # PyArrow schemas + export_m2_parquet
-│   └── tests/                  # 10 test files (164 tests, all passing — see 07)
+│   └── tests/                  # automated tests; see the root README
 ├── docs/
 ├── data/                       # output data (not committed)
 ├── requirements.txt
@@ -77,7 +79,7 @@ flowchart TD
   M2_content --> M2_export
   M2_export --> pq["export/elements.parquet\nexport/hierarchy.parquet\nexport/bibtex.parquet"]
 
-  pq --> M3["M3 pipeline (skeleton)\nm3_auto_labeler → m3_model → m3_evaluate"]
+  pq --> M3["M3 pipeline\npick → label → features → train → predict → evaluate → publish"]
   M3 --> preds["predictions table"]
 ```
 

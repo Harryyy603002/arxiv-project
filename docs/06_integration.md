@@ -1,9 +1,11 @@
 # Integration — How the Milestones Connect
 
-> **Status:** M1 → M2 handoffs and the full `bib → tree → content → --export`
-> pipeline are operational and all 164 tests pass. M3 remains a skeleton aside
-> from `m3_candidates.py` and `m3_pick_papers.py`. Previous fixes are recorded
-> in §5 for context.
+> Historical integration notes. For current M3 stages and commands, see
+> [05 M3 Matching](./05_m3_matching.md) and the [M3 runbook](./M3_RUNBOOK.md).
+
+> This integration reference predates the completed M3 pipeline. For current
+> M3 stages and commands, see [05 M3 Matching](./05_m3_matching.md) and the
+> [M3 runbook](./M3_RUNBOOK.md).
 
 The milestones are not independent programs. They pass data through the
 filesystem in a fixed order, and the only interface is a set of files.
@@ -47,12 +49,10 @@ ids.txt (or a range)
   │
   ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│ M3  —  python src/run_m3.py       (still NotImplementedError)     │
+│ M3  —  python src/run_m3.py --stage pick,label,features,train,...  │
 │                                                                   │
-│   m3_candidates.generate_candidates   ✔ implemented, used by M2   │
-│   m3_auto_labeler / m3_*_features / m3_model / m3_evaluate        │
-│                                        ✗ skeletons                │
-│                     → predictions.parquet                         │
+│   pick → label → features → train → predict → evaluate → publish │
+│                     → scores.parquet, predictions.parquet         │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -81,8 +81,8 @@ One row per real dependency. Full shapes are in
 | 11 | M2 `tree` | `v{N}/tree_raw.json` | M2 `content` | ✅ |
 | 12 | M2 `content` | `elements.json`, `hierarchy.json` | M2 export, M3 features | ✅ |
 | 13 | M2 export | `export/*.parquet` | final dataset | ✅ |
-| 14 | M3 | labels CSV | M3 | ❌ not built |
-| 15 | M3 | `predictions` | final dataset | ❌ not built |
+| 14 | M3 | `m3/labels/<paper_key>.json` | features, train, evaluate | ✅ |
+| 15 | M3 | `m3/predictions.parquet` | final dataset | ✅ |
 
 ---
 
@@ -113,7 +113,7 @@ python src/run_m2.py --corpus-dir data --export        # + Parquet tables
 # Note: `python -m run_m2 ...` also works when PYTHONPATH=src is set.
 
 # ── M3 ───────────────────────────────────────────────────────────────
-python src/run_m3.py        # skeleton — raises NotImplementedError
+python src/run_m3.py --data-dir data --stage all --member 3
 ```
 
 > **`m1_download.py` and `m1_references.py` no longer have a `__main__`.**

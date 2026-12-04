@@ -1,5 +1,8 @@
 # Development Log
 
+> Historical development snapshot from November 2026. Its milestone status,
+> open issues, and test counts are not current project status.
+
 > **Audience.** A student joining the project mid-way, or an AI picking up where the last session stopped. This file answers "why is the code like this?", "what changed in recent refactoring?", and "what is still broken?".
 >
 > **Rule.** Every claim here is tied to a commit, a file, or a test. If you cannot point at evidence, it goes in §6 (open decisions), not §3 (design decisions).
@@ -19,11 +22,11 @@ Milestone work has proceeded through several distinct phases:
 | **05/11** | Consolidation | Raw reference provenance, published CSV export, BibTeX merge, hierarchy tree | `97c5ebc`, `5cac703`, PR #13 |
 | **08–10/11**| M2 Parquet & Merge | Parquet export schemas, text cleaning merge, docs baseline | PR #15, PR #16, `cf5750d` |
 | **01b5bb0** | Collaborator Rework (PR #18 & #19) | Complete restructuring of M1 and M2 pipelines, Colab multi-session logging, 3-step M2 runner (`bib,tree,content`), two-layer LaTeX cleaning | `0498368` (PR #18: `m1_aggregate`, `m1_tables`), `01b5bb0` (PR #19: `run_m2`, `m2_inspect`, `README_M2`, `CHANGELOG_M1_M2`) |
-| **Current** | Stabilization & Docs Sync | Fixed `m2_hierarchy` import (`m2_cleanup.expand_user_macros`), modernized all 10 test files (164/164 pass), consolidated root `requirements.txt`, updated `PREDICTIONS_SCHEMA` to 9 columns (`partition` + `cand_1`..`cand_5`), synced `README*` and `docs/00`–`08` | Local working tree |
+| **16/11/2026 snapshot** | Stabilization & Docs Sync | Fixed `m2_hierarchy` import, consolidated root `requirements.txt`, updated `PREDICTIONS_SCHEMA`, and synced the documentation | Local working tree |
 
 ---
 
-## 2. Milestone Status (Current Reality)
+## 2. Milestone Status (Historical Snapshot)
 
 | Milestone | Code State | Test Suite Status | What Still Needs Work |
 |---|---|---|---|
@@ -76,7 +79,7 @@ In `run_m1.py`, arXiv downloading is strictly serial to comply with rate limits.
 
 ---
 
-## 6. Review & Verification
+## 6. Review & Verification (Historical Snapshot)
 
-- **Empirical Test State:** `164 passed` (`python -m pytest src/tests -q`), plus verified end-to-end runs of `run_m1.py`, `run_m2.py --export`, `schemas.py`, `m1_tables.py`, and `m1_aggregate.py`.
+- **Test result recorded at the time:** `164 passed` (`python -m pytest src/tests -q`), plus end-to-end runs of `run_m1.py`, `run_m2.py --export`, `schemas.py`, `m1_tables.py`, and `m1_aggregate.py`.
 - **Documentation Suite:** Synced across `README.md`, `README_M2.md`, `docs/CHANGELOG_M1_M2.md`, `docs/README.md`, and `docs/00` through `docs/08`.

@@ -7,7 +7,7 @@ Thay `<Tên>` bằng một trong `Quoc`, `Nguyen`, `Khai`, `Tri`.
 - Mọi người dùng **cùng một commit** (đã gồm các file sửa và `src/matching/m3_bundle.py`).
   Nếu hai người dùng hai phiên bản code, bộ cột feature sẽ khác nhau và `merge` sẽ từ chối.
 - Khải cài thêm gói train nếu chưa có: `pip install lightgbm scikit-learn pyarrow pandas`.
-- Chạy `pytest tests/` — phải qua hết trước khi làm tiếp.
+- Chạy `python -m pytest src/tests -q` trước khi làm tiếp.
 
 ## 1. Mỗi người, trên máy mình
 ```powershell

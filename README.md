@@ -1,9 +1,9 @@
-# arXiv Project: Nhóm <tên nhóm>
+# arXiv Project: Nhóm 14
 
 Đồ án môn học: Xây dựng pipeline dữ liệu và ghép nối trích dẫn bài báo khoa học arXiv (**Milestone 1: Crawling → Milestone 2: Parsing → Milestone 3: Matching**).
 
-- **Báo cáo (Jupyter Book):** https://24127407.github.io/nhom14-arxiv-report
-- **Dataset (Hugging Face):** `<link dataset>`
+- **Báo cáo (Jupyter Book):** <https://24127407.github.io/nhom14-arxiv-report>
+- **Dataset (Hugging Face):** <https://huggingface.co/datasets/mdkhai/arxiv-m3-matching-results>
 - **Tài liệu kỹ thuật chi tiết:** [docs/README.md](docs/README.md)
 - **Nhật ký thay đổi M1/M2:** [docs/CHANGELOG_M1_M2.md](docs/CHANGELOG_M1_M2.md)
 
@@ -14,7 +14,7 @@
 Dự án xử lý dữ liệu quy mô lớn từ arXiv và Semantic Scholar, chia thành 3 giai đoạn chính:
 
 1. **Milestone 1 — Data Crawling (`src/run_m1.py`):**
-   - Thu thập metadata và toàn bộ mọi version (`v1`, `v2`, ...) của 20.000 bài báo arXiv được phân công qua arXiv API và `export.arxiv.org`.
+   - Thu thập metadata và tất cả các version (`v1`, `v2`, ...) của 20.000 bài báo arXiv được phân công qua arXiv API và `export.arxiv.org`.
    - Tải và giải nén source TeX từng version, **chỉ giữ lại file `.tex` và `.bib`** (loại bỏ toàn bộ hình ảnh và file phụ trợ). Version chỉ có PDF vẫn được ghi nhận một "bản ghi rỗng" (`vN/metadata.json`) để phục vụ thống kê.
    - Thu thập danh sách tài liệu tham khảo (references) qua Semantic Scholar API bằng batch requests (25 bài/nhịp), thực thi song song bất đồng bộ với luồng tải source TeX.
    - Dựng hai bảng Parquet đầu ra `papers.parquet` và `references.parquet` theo đúng schema quy định.
@@ -57,6 +57,7 @@ arxiv-project/
 │   ├── 06_integration.md             # Hướng dẫn tích hợp liên milestone & run order
 │   ├── 07_testing_and_performance.md # Kiểm thử và phân tích số liệu benchmark
 │   ├── 08_development_log.md         # Nhật ký phát triển, commit history, lỗi đã sửa
+│   ├── M3_RUNBOOK.md                 # Quy trình gán nhãn, ghép bundle và publish M3
 │   ├── CHANGELOG_M1_M2.md            # Tổng kết cải tiến & bản vá PR #18/#19
 │   └── README.md
 ├── src/                              # Toàn bộ mã nguồn thực thi
@@ -95,7 +96,7 @@ arxiv-project/
 │   │   ├── logger.py                 # Chuẩn hóa định dạng log pipeline
 │   │   ├── schemas.py                # Schema PyArrow 6 bảng & export Parquet
 │   │   └── benchmark.py              # PerfRecorder đo RAM, đĩa, thời gian
-│   └── tests/                        # Bộ kiểm thử tự động (187 tests, 16 file)
+│   └── tests/                        # Bộ kiểm thử tự động
 ├── pytest.ini
 └── requirements.txt                  # Danh sách thư viện Python cần thiết
 ```
@@ -426,6 +427,7 @@ python src/matching/m3_publish_hf.py --data-dir ./data --member 3 --verify-strea
 #### Định dạng nhãn (`m3/labels/<paper_key>.json`) và Split (`m3/split.json`)
 
 - **`m3/labels/<paper_key>.json`:** dùng chung một định dạng cho cả nhãn tay (`"source": "manual"`) và nhãn tự động (`"source": "auto"`):
+
   ```json
   {
     "arxiv_id": "2602.04912",
@@ -440,6 +442,7 @@ python src/matching/m3_publish_hf.py --data-dir ./data --member 3 --verify-strea
     }
   }
   ```
+
   - `labels[citation_key] = "<ref_arxiv_id>"`: entry có tài liệu tham khảo arXiv đúng (nằm trong tập truy vấn $Q$ và có dòng trong `predictions.parquet`).
   - `labels[citation_key] = null`: đã kiểm tra và xác nhận không có reference arXiv đúng (không tính vào $Q$, không sinh dòng trong `predictions.parquet`).
 - **`m3/split.json`:** chia theo từng ID range của 4 thành viên (`Quoc`, `Nguyen`, `Khai`, `Tri`): mỗi người gồm 5 bài gán tay (≥ 20 entry có reference đúng/bài, tổng ≥ 100 entry) và ≥ 10% số bài còn lại gán tự động (~500 bài/range); `test` gồm 1 tay + 1 tự động, `valid` gồm 1 tay + 1 tự động, `train` gồm phần còn lại.
@@ -461,7 +464,7 @@ Mỗi dòng ứng với đúng một cặp ứng viên `candidate_id` trong `can
 
 ## 7. Kiểm thử & Đảm bảo chất lượng (QA)
 
-Dự án sở hữu bộ kiểm thử tự động toàn diện với **187 tests** (16 file) được tổ chức khoa học trong `src/tests/`.
+Dự án có bộ kiểm thử tự động trong `src/tests/`.
 
 ```bash
 # Chạy toàn bộ test suite từ thư mục gốc:
@@ -477,7 +480,7 @@ pytest src/tests/test_m2_pipeline.py src/tests/test_m2_hierarchy.py src/tests/te
 pytest src/tests/test_m3_model.py src/tests/test_m3_publish_hf.py src/tests/test_run_m3.py src/tests/test_m3_predictions.py src/tests/test_m3_evaluate.py src/tests/test_m3_error_analysis.py -v
 ```
 
-Mọi bài test đều tự động cô lập thư mục dữ liệu qua `tmp_path`, đảm bảo không làm bẩn hoặc thay đổi dữ liệu thật trong `data/`.
+Một số kiểm thử dùng dữ liệu dưới `data/`; bảo đảm cấu trúc dữ liệu cục bộ cần thiết có sẵn trước khi chạy toàn bộ suite.
 
 ---
 

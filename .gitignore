@@ -1,5 +1,6 @@
 # Dữ liệu: đề yêu cầu repo KHÔNG chứa dữ liệu
 data/
+data_merged/
 *.parquet
 *.csv
 *.jsonl
